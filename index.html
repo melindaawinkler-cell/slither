@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141838"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Slither">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Slither</title>
@@ -1484,5 +1485,5 @@ function dockVis(){const d=document.getElementById('dock');if(!d)return;const sh
 init();showSel();requestAnimationFrame(loop);
 (async()=>{try{if(typeof claude==='undefined'||!claude.use){MP.base=P2P;return}const R=await claude.use('room');if(!R){MP.base=P2P;return}if(R){MP.base=R;if(!SV.solo){MP.room=R;const sv=SERVERS.find(s=>s.id===SV.srv)||SERVERS[0];joinServer('srv-'+sv.id,sv.id,sv.name+' arena')}}}catch(e){}})();
 </script>
-</body>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&location.hostname.endsWith('github.io')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body>
 </html>
