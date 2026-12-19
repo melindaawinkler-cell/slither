@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141838"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Slither">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141838"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SCARF">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Slither</title>
+<title>SCARF</title>
 <style>
 :root{color-scheme:dark;--bg:#0f1226;--ink:#f2f4ff;--mute:#b9c0ee;--panel:#1a1f45e6;--line:#3a4180;--acc:#ff6b2c}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden}
@@ -46,11 +46,11 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 <div class="p" style="left:10px;top:calc(8px + env(safe-area-inset-top,0px));background:rgba(15,18,38,.62);padding:8px 10px;border-radius:12px"><div id="sc" style="font:700 28px Inter,system-ui,sans-serif">0</div><div class="m hl" id="scl">Length score</div><div id="hp" style="display:flex;flex-direction:column;gap:3px;margin-top:6px"></div><div id="lv" class="m" style="margin-top:8px;line-height:1.4"></div></div>
 <div class="p" id="lb"></div><button id="pbtn" aria-label="Pause game" onclick="pauseGame()" style="display:none;position:fixed;z-index:4;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(15,18,38,.72);cursor:pointer;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2" width="4" height="14" rx="1.2" fill="#eef0ff"/><rect x="11" y="2" width="4" height="14" rx="1.2" fill="#eef0ff"/></svg></button>
 <div id="am" style="position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));display:flex;gap:5px"></div><div id="toast" style="position:fixed;z-index:5;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:#ff6b2c;color:#fff;font-weight:700;padding:10px 16px;border-radius:10px;display:none;max-width:90vw;text-align:center"></div><button id="lob" style="position:fixed;z-index:3;left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #3a4180;background:#1a1f45;color:#f2f4ff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer">Lobby</button><button id="ab">Fireball<i></i></button>
-<div id="msg"><div id="mt" style="font-weight:700;font-size:18px">Slither</div><div class="m" id="ms" style="margin-top:6px;line-height:1.5">Move your mouse (or finger), or use the ← → arrow keys (or A / D), to steer.<br>Click, Space or the button breathes fire.<br>Run your head into another snake’s body and you’re food.</div><div id="sel" style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"></div><button id="pa" style="display:none">Play again</button></div>
+<div id="msg"><div id="mt" style="font-weight:900;font-size:24px;letter-spacing:.08em">SCARF</div><div class="m" id="ms" style="margin-top:6px;line-height:1.5"><b>Snakes Clash, All Rivals Fall</b><br>Move your mouse (or finger), or use the ← → arrow keys (or A / D), to steer.<br>Click, Space or the button breathes fire.<br>Run your head into another snake’s body and you’re food.</div><div id="sel" style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"></div><button id="pa" style="display:none">Play again</button></div>
 <script>
 let cx;var GM={on:0};const cv=document.getElementById('c'),$=i=>document.getElementById(i);cx=cv.getContext('2d');
 var QL=0,QCAP=[2,2,1.5,1],qEma=16.7,qCnt=0;
-let VW,VH,DPR;function rs(){DPR=Math.min(devicePixelRatio||1,QCAP[QL]);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;try{cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality=QL>=1?'low':'high'}catch(e){}}addEventListener('resize',rs);rs();
+let VW,VH,DPR;function rs(){DPR=Math.min(devicePixelRatio||1,QCAP[QL]);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;try{cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality=QL>=1?'low':'high'}catch(e){}}addEventListener('resize',rs);rs();cv.addEventListener('contextlost',e=>{e.preventDefault()});cv.addEventListener('contextrestored',()=>{try{for(const k in BPAT)delete BPAT[k];rs()}catch(e){}});
 const WW=2400,WH=1600,R=Math.random;
 const KI={dragon:{c1:'#1b7a52',c2:'#a6f2c9'},nova:{c1:'#5a40c0',c2:'#b9a6ff'},ember:{c1:'#ff9f45',c2:'#7a2e00'},pip:{c1:'#2aa7c9',c2:'#bdeefc'},jet:{c1:'#7d8799',c2:'#d5dbe6'},cobra:{c1:'#a8863a',c2:'#e8d28a'},frost:{c1:'#6fc7e6',c2:'#eefcff'},eel:{c1:'#2a8fd0',c2:'#9fe8ff'},tank:{c1:'#5d6b3a',c2:'#b9c78a'},robot:{c1:'#8a95a8',c2:'#ff9aa2'},knight:{c1:'#8e98ad',c2:'#d9dcee'},turtle:{c1:'#3e9a58',c2:'#9be3a8'},comet:{c1:'#6aa8ff',c2:'#bfe3ff'},rocket:{c1:'#e6e9f0',c2:'#ff8a8a'},ruby:{c1:'#d6223f',c2:'#ff9aa8'},sunny:{c1:'#ffc933',c2:'#ffe27a'},mint:{c1:'#35c98a',c2:'#d8ffe6'},berry:{c1:'#b0359f',c2:'#ffc2f0'},cloud:{c1:'#b9d6f2',c2:'#ffffff'},spider:{c1:'#3a2a66',c2:'#9a7fd0'},hornet:{c1:'#ffd23f',c2:'#fff0a0'},scorpion:{c1:'#b8442a',c2:'#ff9a7a'},tiger:{c1:'#e8741c',c2:'#ffd9a0'},shovel:{c1:'#a0693a',c2:'#c9d3dd'},puppet:{c1:'#d9a066',c2:'#e0334f'},mushroom:{c1:'#e8d2a8',c2:'#e0334f'},puffer:{c1:'#f2c14e',c2:'#ffe9a0'},car:{c1:'#e0334f',c2:'#ffd24a'},anchor:{c1:'#5a6a82',c2:'#c9d3dd'},boulder:{c1:'#8b857a',c2:'#c9c4bb'},cheetah:{c1:'#f2b53c',c2:'#fff0b0'},bolt:{c1:'#ffe14a',c2:'#ffffff'},crab:{c1:'#d63a2a',c2:'#ff9a8a'},golem:{c1:'#8b857a',c2:'#d9d3c7'},frog:{c1:'#4fb83a',c2:'#c8ff9a'},hare:{c1:'#d8d2cc',c2:'#ffffff'},mole:{c1:'#5a3f2f',c2:'#8a6a55'},worm:{c1:'#f08aa0',c2:'#ffd1d9'}};
 const AB={dragon:'Fireball',nova:'Shield',ember:'Boost',pip:'',jet:'Missiles',cobra:'Venom spit',frost:'Ice shards',eel:'Lightning bolt',tank:'Shells',robot:'Laser',knight:'Heavy shield',turtle:'Quick shell',comet:'Long boost',rocket:'Burst boost',ruby:'',sunny:'',mint:'',berry:'',cloud:'',spider:'Web (slows)',hornet:'Stingers',scorpion:'Tail sting (2x dmg)',tiger:'Claw scratch (2x dmg)',shovel:'Double length',puppet:'Double length',mushroom:'Double length',puffer:'Double length',car:'Stop',anchor:'Drop anchor',boulder:'Rock still',cheetah:'Sprint',bolt:'Dash',crab:'Hard shell',golem:'Stone shield',frog:'Jump',hare:'Long jump',mole:'Dig',worm:'Burrow'};
@@ -315,15 +315,15 @@ function drawX(s){if(s.dead)return;const k=s.k,P=PL[k],r=rad(s),p=s.pts,L=p.leng
  cx.fillStyle='#f2f4ff';cx.font='600 12px Inter,system-ui,sans-serif';cx.textAlign='center';cx.fillText(s.name,s.x,s.y-r-22);cx.restore()}
 var VX0=0,VX1=1e9,VY0=0,VY1=1e9;
 function snVis(s){if(s.human)return true;const p=s.pts,r=rad(s)*4+140;let x0=s.x,x1=s.x,y0=s.y,y1=s.y;if(p)for(let i=0;i<p.length;i+=3){const q=p[i];if(q.x<x0)x0=q.x;else if(q.x>x1)x1=q.x;if(q.y<y0)y0=q.y;else if(q.y>y1)y1=q.y}return x1+r>=VX0&&x0-r<=VX1&&y1+r>=VY0&&y0-r<=VY1}
-function draw(){cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle='#1a140c';cx.fillRect(0,0,VW,VH);
+function draw(){cx.setTransform(DPR,0,0,DPR,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.filter='none';cx.shadowBlur=0;cx.fillStyle='#1a140c';cx.fillRect(0,0,VW,VH);
  cx.save();cx.translate(VW/2-cam.x,VH/2-cam.y);VX0=cam.x-VW/2;VX1=cam.x+VW/2;VY0=cam.y-VH/2;VY1=cam.y+VH/2;
- const BF=BIOS[BIO];cx.fillStyle=biomePat(BIO);cx.fillRect(cam.x-VW/2-60,cam.y-VH/2-60,VW+120,VH+120);
+ if(!BIOS[BIO])BIO='meadow';const BF=BIOS[BIO];let _bp;try{_bp=biomePat(BIO)}catch(e){delete BPAT[BIO];delete BTILE[BIO];_bp='#2a2216'}cx.fillStyle=_bp;cx.fillRect(cam.x-VW/2-60,cam.y-VH/2-60,VW+120,VH+120);
  cx.fillStyle=BF.dim;cx.beginPath();cx.rect(cam.x-VW/2-50,cam.y-VH/2-50,VW+100,VH+100);cx.rect(0,0,WW,WH);cx.fill('evenodd');
  cx.strokeStyle=BF.fence[0];cx.lineWidth=18;cx.strokeRect(0,0,WW,WH);cx.strokeStyle=BF.fence[1];cx.lineWidth=3;cx.strokeRect(-7,-7,WW+14,WH+14);cx.fillStyle=BF.fence[2];for(let x=0;x<=WW;x+=80){cx.fillRect(x-4,-13,8,8);cx.fillRect(x-4,WH+5,8,8)}for(let y=0;y<=WH;y+=80){cx.fillRect(-13,y-4,8,8);cx.fillRect(WW+5,y-4,8,8)}
  if(GM.on)drawZone();
  for(const o of food){if(o.x<VX0-20||o.x>VX1+20||o.y<VY0-20||o.y>VY1+20)continue;const fs=foodSpr(o.c);if(o.big)cx.drawImage(fs,o.x-13,o.y-13,26,26);else cx.drawImage(fs,o.x-10,o.y-10,20,20)}
- for(const s of snakes)if(!(s.jmp>0))drawAny(s);for(const s of snakes)if(s.jmp>0)drawAny(s);for(const g of sts)drawSting(g);
- for(const b of fb){if(b.k!=='dragon'){drawPJ(b);continue}for(let t=4;t>=1;t--){cx.fillStyle='rgba(255,107,44,'+(.22-t*.04)+')';cx.beginPath();cx.arc(b.x-b.vx*t*1.6,b.y-b.vy*t*1.6,11-t*2,0,6.3);cx.fill()}const g=cx.createRadialGradient(b.x,b.y,1,b.x,b.y,13);g.addColorStop(0,'#fff6c9');g.addColorStop(.35,'#ffb703');g.addColorStop(1,'rgba(255,80,20,0)');cx.fillStyle=g;cx.beginPath();cx.arc(b.x,b.y,13,0,6.3);cx.fill()}
+ const _sf=(f,o)=>{cx.save();try{f(o)}catch(e){LERR++;window.__lastErr=String(e&&e.stack||e).slice(0,400)}finally{cx.restore()}};for(const s of snakes)if(!(s.jmp>0))_sf(drawAny,s);for(const s of snakes)if(s.jmp>0)_sf(drawAny,s);for(const g of sts)_sf(drawSting,g);
+ for(const b of fb){if(b.k!=='dragon'){_sf(drawPJ,b);continue}for(let t=4;t>=1;t--){cx.fillStyle='rgba(255,107,44,'+(.22-t*.04)+')';cx.beginPath();cx.arc(b.x-b.vx*t*1.6,b.y-b.vy*t*1.6,11-t*2,0,6.3);cx.fill()}const g=cx.createRadialGradient(b.x,b.y,1,b.x,b.y,13);g.addColorStop(0,'#fff6c9');g.addColorStop(.35,'#ffb703');g.addColorStop(1,'rgba(255,80,20,0)');cx.fillStyle=g;cx.beginPath();cx.arc(b.x,b.y,13,0,6.3);cx.fill()}
  for(const e of fx){cx.strokeStyle=e.c;cx.lineWidth=3;cx.beginPath();cx.arc(e.x,e.y,Math.max(1,(e.R||28)*(1-Math.min(e.l,.4)/.4)+6),0,6.3);cx.stroke()}
  cx.restore();kingTrack()}
 function kingTrack(){if(player.dead)return;let K=null;for(const s of snakes)if(!s.dead&&(!K||s.len>K.len))K=s;if(!K)return;
@@ -887,7 +887,8 @@ function homeRender(){
  const shade=E('div','position:fixed;left:0;right:0;top:0;height:240px;background:linear-gradient(to bottom,rgba(8,10,30,.72),rgba(8,10,30,0));pointer-events:none');root.appendChild(shade);
  const k=HM.sel,have=owned(k),B=BIOS[HM.bio];
  // header
- const hd=E('div','position:relative;display:flex;align-items:center;gap:8px;padding:14px 16px 0');
+ root.appendChild(E('div','position:relative;text-align:center;padding:8px 16px 0;font-size:12px;font-weight:800;letter-spacing:.06em;color:#ffe9a8;text-shadow:0 1px 4px #000','SCARF \u00b7 Snakes Clash, All Rivals Fall'));
+ const hd=E('div','position:relative;display:flex;align-items:center;gap:8px;padding:6px 16px 0');
  const ni=E('input','flex:1;min-width:0;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid #3a4180;background:rgba(10,14,48,.85);color:#f2f4ff;font-size:16px;font-weight:700;box-sizing:border-box');ni.type='text';ni.maxLength=14;ni.placeholder='Your name';ni.value=SV.nm||'';ni.setAttribute('aria-label','Your name');
  ni.oninput=()=>{const v=ni.value.replace(/[<>]/g,'').slice(0,14),bad=badName(v);SV.nm=bad?'':v;ni.style.borderColor=bad?'#ff4a3a':'#3a4180';if(player&&!player.remote)player.name=SV.nm||'You';save()};ni.onkeydown=e=>e.stopPropagation();
  const tr=E('button','margin:0;width:44px;height:44px;border-radius:22px;border:2px solid #ffe9a8;background:rgba(20,24,56,.88);padding:0;display:flex;align-items:center;justify-content:center;flex:none');tr.setAttribute('aria-label','High scores');
@@ -1003,6 +1004,7 @@ function homeDesk(){
  const lab=(n,t)=>{const d=E('div','display:flex;align-items:center;gap:8px;margin:0 0 10px');d.appendChild(E('span','width:24px;height:24px;border-radius:12px;background:#2a3070;color:#ffd9c7;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center',String(n)));d.appendChild(E('span','font-weight:800;font-size:17px',t));return d};
  // header
  const hd=E('div','display:flex;align-items:center;gap:12px');
+ {const br=E('div','margin-right:10px');br.appendChild(E('div','font-weight:900;font-size:24px;letter-spacing:.1em;color:#ffe9a8;line-height:1','SCARF'));br.appendChild(E('div','font-size:11.5px;font-weight:700;color:#d3d8ff;margin-top:2px','Snakes Clash, All Rivals Fall'));hd.appendChild(br)}
  const ni=E('input','width:240px;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid #3a4180;background:rgba(10,14,48,.85);color:#f2f4ff;font-size:16px;font-weight:700;box-sizing:border-box');ni.type='text';ni.maxLength=14;ni.placeholder='Your name';ni.value=SV.nm||'';ni.setAttribute('aria-label','Your name');
  ni.oninput=()=>{const v=ni.value.replace(/[<>]/g,'').slice(0,14),bad=badName(v);SV.nm=bad?'':v;ni.style.borderColor=bad?'#ff4a3a':'#3a4180';if(player&&!player.remote)player.name=SV.nm||'You';save()};ni.onkeydown=e=>e.stopPropagation();
  const mw=E('div','width:340px;margin:0 auto;display:flex;gap:2px;background:rgba(8,10,30,.85);border-radius:22px;padding:3px');
@@ -1367,11 +1369,21 @@ function drawAccAt(id,x,y,r,a){const c=cx,hr=r*1.1;c.save();c.lineJoin='round';c
 function drawAcc(s){if(s.dead||(s.dig>0&&!s.human))return;const id=s.human?SV.eq:s.acc;if(!id||!ACC[id])return;drawAccAt(id,s.x,s.y,rad(s),s.a)}
 function accThumb(id){const c=mkc(110,70),t=c.getContext('2d');t.fillStyle='#141838';t.fillRect(0,0,110,70);t.fillStyle='#3f9a52';t.strokeStyle='#14381c';t.lineWidth=2;t.beginPath();t.arc(52,42,16,0,6.3);t.fill();t.stroke();t.fillStyle='#fff';for(const m of[1,-1]){t.beginPath();t.arc(60,42+m*7,3.5,0,6.3);t.fill()}const old=cx;cx=t;try{drawAccAt(id,52,42,14,Math.PI/2)}finally{cx=old}return c.toDataURL()}
 const _drawAnyBase=drawAny;
-drawAny=function(s){const tn=TINTS[s.human?SV.tint:s.tint];if(tn&&FILT&&!s.dead){cx.save();cx.filter=tn.f();_drawAnyBase(s);cx.restore()}else _drawAnyBase(s);drawAcc(s)};
+var RB={a:null,b:null};
+function drawRainbow(s){const p=s.pts;if(!p||p.length<2){_drawAnyBase(s);return}const r=(typeof rad==='function'?rad(s):14)||14,pad=r*3+30;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<p.length;i+=2){const q=p[i];if(q.x<x0)x0=q.x;if(q.x>x1)x1=q.x;if(q.y<y0)y0=q.y;if(q.y>y1)y1=q.y}
+ x0=Math.max(x0-pad,VX0-pad);y0=Math.max(y0-pad,VY0-pad);x1=Math.min(x1+pad,VX1+pad);y1=Math.min(y1+pad,VY1+pad);const w=Math.ceil(x1-x0),h=Math.ceil(y1-y0);if(w<8||h<8||w>2400||h>2400)return;
+ if(!RB.a){RB.a=document.createElement('canvas');RB.b=document.createElement('canvas')}const A=RB.a,B=RB.b,sc=Math.min(DPR,1.5);A.width=B.width=Math.ceil(w*sc);A.height=B.height=Math.ceil(h*sc);
+ const main=cx,ca=A.getContext('2d'),cb=B.getContext('2d');
+ try{cx=ca;ca.setTransform(sc,0,0,sc,-x0*sc,-y0*sc);_drawAnyBase(s)}finally{cx=main}
+ cb.setTransform(sc,0,0,sc,-x0*sc,-y0*sc);const n=p.length;for(let i=0;i<n;i+=1){const q=p[i];cb.fillStyle='hsl('+(((i/(n-1))*330-tick*3)%360+360)%360+',95%,55%)';cb.beginPath();cb.arc(q.x,q.y,r*1.7+4,0,6.3);cb.fill()}
+ cb.setTransform(1,0,0,1,0,0);cb.globalCompositeOperation='destination-in';cb.drawImage(A,0,0);cb.globalCompositeOperation='source-over';
+ ca.setTransform(1,0,0,1,0,0);ca.globalCompositeOperation='color';ca.drawImage(B,0,0);ca.globalCompositeOperation='source-over';
+ main.drawImage(A,x0,y0,A.width/sc,A.height/sc)}
+drawAny=function(s){const tn=TINTS[s.human?SV.tint:s.tint];if(tn&&FILT&&!s.dead){if(tn===TINTS.rainbow){drawRainbow(s);drawAcc(s);return}cx.save();cx.filter=tn.f();_drawAnyBase(s);cx.restore()}else _drawAnyBase(s);drawAcc(s)};
 
 /* servers / friends */
 async function leaveMp(){const R=MP.room;MP.room=null;MP.rn='';MP.label='';SV.solo=1;save();try{if(R)R.presence({d:1}).catch(()=>{})}catch(e){}try{if(R&&R!==MP.base)await R.leave()}catch(e){}for(const e of RM.values()){mpDrop(e);const i=snakes.indexOf(e.rs);if(i>=0)snakes.splice(i,1)}RM.clear();MP.n=-1;if(MP.el)MP.el.style.display='none';toast('You left the online room. Playing solo with bots. Rejoin any time from Arenas or Friends.')}
-async function joinServer(room,bio,label){BIO=bio;MP.label=label;MP.rn=room;SV.solo=0;save();
+async function joinServer(room,bio,label){BIO=BIOS[bio]?bio:'meadow';MP.label=label;MP.rn=room;SV.solo=0;save();
  if(MP.base){try{if(MP.room&&MP.room!==MP.base)await MP.room.leave()}catch(e){}MP.room=null;if(MP.base.p2p){if(room.startsWith('fr-')){try{MP.room=await MP.base.join(room)}catch(e){SV.solo=1;MP.label='';toast('Could not reach your friends. Check your connection and try again. Playing solo for now.')}}else{SV.solo=1;MP.label=''}}else{try{MP.room=await MP.base.join(room)}catch(e){MP.room=MP.base;MP.label='Lobby';toast('Could not open that arena, using the main lobby')}}}
  for(const e of RM.values())mpDrop(e);RM.clear();MP.n=-1;MP.fresh=1}
 function mkBtn(t,fn,css){const b=document.createElement('button');b.textContent=t;b.onclick=fn;b.style.cssText='margin:0;min-height:38px;font-size:13px;'+(css||'');return b}
@@ -1424,7 +1436,7 @@ addEventListener('blur',()=>{KD.l=KD.r=0});
 $('ab').addEventListener('click',()=>{started();use(player)});
 $('pa').addEventListener('click',showSel);$('lob').addEventListener('click',showSel);
 let last=performance.now();
-function loop(t){try{loop0(t)}catch(e){try{console.error(e)}catch(_){}}requestAnimationFrame(loop)}
+var LERR=0,LERRT=0,LCON=0;function loop(t){try{loop0(t);LCON=0}catch(e){if(++LCON>=15){LCON=0;try{if(!BIOS[BIO])BIO='meadow';for(const k in BPAT)delete BPAT[k];rs()}catch(_){}}try{console.error(e)}catch(_){}LERR++;try{if(cx.reset)cx.reset();else cv.width=cv.width;cx.imageSmoothingEnabled=true}catch(_){}try{window.__lastErr=String(e&&e.stack||e).slice(0,400)}catch(_){}}requestAnimationFrame(loop)}
 function loop0(t){const dtm=Math.min(100,t-last);qEma+=(dtm-qEma)*.03;if(++qCnt>120&&qEma>26&&QL<3&&!document.hidden&&$('msg').style.display!=='block'){QL++;qCnt=0;qEma=16.7;try{rs()}catch(e){}}const f=Math.min(3,(t-last)/16.67);last=t;mpSync();if($('msg').style.display==='block'&&!paused&&player&&!player.dead)player.inv=Math.max(player.inv,.6);if(!paused){update(f);if(!player.dead)runT+=f/60}draw();mpSend(t);if(++tick%6===0){hud();dockVis()}}
 function hsDay(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function hsFix(){if(SV.hs.d!==hsDay()){SV.hs.d=hsDay();SV.hs.t=[]}}
